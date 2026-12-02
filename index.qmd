@@ -6,92 +6,63 @@ authors:
     email: jm3756@georgetown.edu
     affiliation: Georgetown University
     corresponding: true
-#df-print: kable
-#bibliography: GIS_Manuscript.bib
-#csl: chicago-17-no-url.csl
-#title-block-banner: "#E69F0095"
-#title-block-banner-color: "black"
+title-block-banner: "#40468395"
+title-block-banner-color: "black"
 format:
   html:
     df-print: kable
+    toc: true
+    code-fold: true
     include-in-header:
       text: |
         <script type='module' src='https://js.arcgis.com/4.34/embeddable-components/'></script>
   pdf:
-    # https://quarto.org/docs/reference/formats/pdf.html
     link-citations: true
 prefer-html: true
+execute:
+  warning: false
+  message: false
 ---
 
 ## Introduction
 
-Several previous studies have found robust relationships between spatial properties of a country's **capital city** and that country's propensity for ethnic and political **conflict** and **"instability"**.
+Curbside space in dense urban cores is a scarce public asset contested by commuters, commercial delivery operators, transit buses, and cyclists. In Washington, D.C., residents and visitors report illegal parking, obstructed bike lanes, and blocked alleys or loading zones through the municipal 311 service request system. For the Department of Public Works (DPW) and the District Department of Transportation (DDOT), knowing whether enforcement demand merely mirrors static urban infrastructure or exhibits self-reinforcing spatial spillover is essential for deploying enforcement officers and redesigning curb regulations.
 
-Perceptions of this linkage also have an effect on "coup-proofing" decisions made by national governments. A recent BBC interview with Equatorial Guinea's President Teodoro Obiang, for example, highlighted this as a factor behind his decision to relocate the capital city:
+Using a case study of Washington, D.C., this project decomposes the spatial distribution of 311 Parking Enforcement requests into **first-order** and **second-order** spatial properties:
 
-> It's the remoteness of Oyala that makes it so appealing to President Obiang. In a rare interview he described how rebels had recently plotted a seaborne assault on his palace in the current capital, Malabo. 'We need a secure place for my government and for future governments. That's why we have created Oyala, to guarantee the government of Equatorial Guinea.' [@sackur_equatorial_2012]
-
-This case is far from exceptional, as an even more recent *Washington Post* article points out with respect to Myanmar's decision to move its capital from Yangon to Naypyidaw:
-
-> Analysts have described the decision as motivated by a desire to secure the military’s seat of power from any threat of protests or invasions. [@berger_myanmars_2021]
-
-Most of these studies, however, are based on observations of **conflict events**. In this study, we study the more fundamental variable of a capital's distance from the **population centroid** of the country.
+1. **First-Order Hypothesis ($\mathcal{H}_1$ — Inhomogeneous Intensity):** The baseline spatial intensity $\lambda(u)$ of 311 Parking Enforcement requests varies systematically across the District as a function of underlying urban infrastructure—specifically increasing near **WMATA Metro station entrances** (commuter drop-off and park-and-ride bottlenecks) and in areas of higher **roadway network density**.
+2. **Second-Order Hypothesis ($\mathcal{H}_2$ — Residual Spatial Clustering):** Conditional on first-order infrastructure covariates, 311 Parking Enforcement requests exhibit positive **second-order clustering** ($g_{\text{inhom}}(r) > 1$) at micro-scale distances ($r < 550\text{ m}$), reflecting localized curbside congestion spillovers (e.g., double-parking around blocked loading zones) and corridor-level enforcement dynamics.
 
 ## Literature Review
 
-@campante_capital_2019 analyzes the relationship between the distance to a **capital city** and the **appearance of conflict** in a given country. Their two key findings are that:
+Spatial point pattern analysis distinguishes between **first-order effects**, where event intensity varies across space due to exogenous environmental or infrastructural covariates, and **second-order effects**, where events interact directly through attraction (clustering) or inhibition (dispersion) (Diggle 2013; Baddeley, Rubak, and Turner 2015). In urban policy research, conflating these two mechanisms can misdirect interventions: clustering driven purely by commercial density calls for macro-level infrastructure allocation, whereas true second-order interaction points to localized behavioral contagion or enforcement spillovers.
 
-> Conflict is more likely to emerge (and dislodge incumbents) closer to the capital
-
-and
-
-> Isolated capitals are associated with misgovernance.
-
-This first finding is illustrated in @fig-conflict-dist.
-
-![The "core" finding in @campante_capital_2019, where the probability of conflict decreases with distance from a national capital, and where this effect is *greater* for less-dense states.](images/conflict_dist.svg){#fig-conflict-dist}
-
-Within the political economy literature, a series of studies starting with @nunn_ruggedness_2012 have shown how the effects of geospatial features like "terrain ruggedness" can differ wildly (e.g., can flip signs) between African and non-African states due to the history of slave-raiding and its effect on societal levels of trust [@nunn_slave_2011]. @herbst_states_2000 thus "zooms in" specifically on the effect of capital-to-population distance on political instability within Sub-Saharan Africa.
-
-This historically-informed focus on postcolonial state-building provides a more nuanced view, wherein the single independent variable (distance to national capital) used in studies like @campante_capital_2019 is disaggregated into something like "distribution of major population centers relative to national capital".
-
-This disaggregation, in turn, allows **first-order** and **second-order** GIS measures to be used to define and test hypotheses about the relationship between geography and political instability. First, "population centers" are defined based on first-order **population intensity functions**: subregions whose mean population intensity is above a certain threshold are interpreted as potentially "rebellious" population centers, over which that the central government in the capital aims to maximize control^[Sociologically, @herbst_states_2000 thus follows the "Weberian" definition of the state, as the entity possessing a monopoly over the legally-legitimized use of violence over a certain territory [@weber_vocation_1919].]. The *difficulty* of exerting this control is then defined based on a second-order **pairwise correlation functions**, where greater average distances between *pairs* of population centers are hypothesized to cause greater instability.
-
-As shown in @fig-5-2, for example, @herbst_states_2000 classifies the Democratic Republic of the Congo as a state with "difficult" population density based on these criteria, since the **capital** and largest city (Kinshasa) in the far west of the country is extremely distant from the next two largest cities (Mbuji-Mayi near the direct center and Lubumbashi in the far southeast). In contrast, Benin's population density is classified as "favorable", as density decreases with almost perfect exponential decay per increase in distance from the capital (Porto-Novo) and largest city (Cotonou), both in the far south of the country.
-
-:::: {layout="[1,1]" layout-align="center"}
-
-![Example countries with population distributions classified as "favorable" (with respect to centralized state power and stability) in @herbst_states_2000](images/fig5-2.svg){#fig-5-2 fig-align="center"}
-
-![Example countries with population distributions classified as "difficult" (with respect to centralized state power and stability) in @herbst_states_2000](images/fig5-4.svg){#fig-5-4 fig-align="center"}
-
-::::
+Within urban analytics, municipal 311 service requests are widely used as high-resolution proxies for localized neighborhood disorder and infrastructure stress, though researchers note that reporting intensity reflects both underlying physical conditions and civic reporting propensity. Standard global and local spatial autocorrelation metrics—such as Global Moran's $I$ and Local Indicators of Spatial Association (LISA) —detect areal concentration across administrative polygons but cannot separate covariate-driven heterogeneity from inter-event dependence. Inhomogeneous second-order summary statistics, particularly the **Inhomogeneous Pairwise Correlation Function** $g_{\text{inhom}}(r)$ evaluated against Monte Carlo envelopes of a fitted Poisson point process, resolve this limitation by testing whether short-range clustering persists after conditioning on first-order spatial intensity.
 
 ## Methodology
 
-The **population centroids** we use herein might require some explanation, since the term "centroid" can be ambiguous. Here, we draw on the population centroid definition (along with the data) used in @hall_population_2019.
+### Data Sources & Preprocessing
+
+All spatial datasets were retrieved from **Open Data DC** and projected to **NAD83 / Maryland State Plane Meters (`EPSG:26985`)** so that all distances, kernel bandwidths, and areas are measured in meters:
+
+* **311 City Service Requests (2026 YTD):** From 473,653 municipal 311 records, roughly 55,000 correspond to `SERVICECODEDESCRIPTION == "Parking Enforcement"`. To capture a consistent fall commuter and academic-year traffic regime while keeping 999 Monte Carlo simulations computationally tractable, the sample is scoped to **September–October 2026** ($N = 11,370$ requests within the District boundary). Deduplicating exact coordinate overlaps yields **$6,167$ unique spatial locations**, preventing artificial zero-distance spikes from repeat calls at identical addresses.
+* **Administrative Boundary & Census Tracts:** The Washington, D.C. boundary polygon (simplified with a $25\text{ m}$ tolerance to form a clean `spatstat` `owin` observation window) and 2020 Census tract polygons for areal aggregation.
+* **First-Order Spatial Covariates:** WMATA Metro station entrance points (`Metro_Station_Entrances_in_DC`) and District street segments (`Roadway_Block`).
+
 
 ## Exploratory Data Analysis (EDA)
 
-Here we plot the base GIS objects we're analyzing: the location of each **capital city** (in purple) and each **population centroid** (in yellow).
+
 
 ```{r}
 #| label: imports
-library(tidyverse) |> suppressPackageStartupMessages()
-library(sf) |> suppressPackageStartupMessages()
-library(mapview) |> suppressPackageStartupMessages()
+library(tidyverse)
+library(sf)
 library(spatstat)
 library(spdep)
+library(knitr)
 
-
-# Fixes "API Key Required" message
-
-
-mapviewOptions(basemaps = c("Esri.WorldGrayCanvas","Stadia.AlidadeSmoothDark","OpenStreetMap", "Esri.WorldImagery", "OpenTopoMap"))
-library(units) |> suppressPackageStartupMessages()
 cb_palette <- c("#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7")
-
-
 ```
 
 
@@ -102,13 +73,6 @@ cb_palette <- c("#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00"
 #| eval: false
 setwd("~/gis-6750-project")
 raw_311 <- st_read("data/311_City_Service_Requests_in_2026.geojson")
-
-```
-
-
-```{r}
-#| eval: false
-
 
 raw_311 |> 
   st_drop_geometry() |> 
@@ -144,17 +108,17 @@ st_write(parking_sep_oct, "data/parking_sep_oct.gpkg", delete_dsn = TRUE)
 
 
 ```{r}
+#| label: load-layers
+
+setwd("~/gis-6750-project")
 
 #load our layers and project to EPSH:26985
-dc_boundary     <- st_read("data/Washington_DC_Administrative_Boundary.geojson", quiet = TRUE) |> st_transform(26985)
+dc_boundary <- st_read("data/Washington_DC_Administrative_Boundary.geojson", quiet = TRUE) |> st_transform(26985)
 parking_sep_oct <- st_read("data/parking_sep_oct.gpkg", quiet = TRUE)
-dc_tracts       <- st_read("data/DC_Census_Tract.geojson", quiet = TRUE) |> st_transform(26985)
+dc_tracts <- st_read("data/DC_Census_Tract.geojson", quiet = TRUE) |> st_transform(26985)
 metro_entrances <- st_read("data/Metro_Station_Entrances_in_DC.geojson", quiet = TRUE) |> st_transform(26985)
-roads           <- st_read("data/Roadway_Block.geojson", quiet = TRUE) |> st_transform(26985)
+roads <- st_read("data/Roadway_Block.geojson", quiet = TRUE) |> st_transform(26985)
 
-```
-
-```{r}
 #Build spatstat point pattern (ppp) & plot kernel intensity
 dc_win <- dc_boundary |> 
   st_simplify(dTolerance = 25) |> 
@@ -163,18 +127,37 @@ coords <- st_coordinates(parking_sep_oct)
 
 ppp_so <- ppp(x = coords[, 1], y = coords[, 2], window = dc_win)
 ppp_so_unique <- unique(ppp_so)
+```
 
-cat("Total Sep-Oct points:", npoints(ppp_so), "| Unique locations:", npoints(ppp_so_unique), "\n")
 
+
+
+
+```{r}
+#| label: fig-kde
+#| fig-width: 8
+#| fig-height: 6
+#| fig-cap: "Kernel-smoothed spatial intensity of deduplicated 311 Parking Enforcement requests in Washington, D.C. (September–October 2026, 500m Gaussian bandwidth)."
+
+par(mar = c(1, 1, 3, 2))
 kde_so <- density(ppp_so_unique, sigma = 500)
-plot(kde_so, main = "311 Parking Enforcement Intensity (Sep–Oct 2026, 500m Bandwidth)")
+plot(
+  kde_so,
+  main = "311 Parking Enforcement Intensity (500m Bandwidth)",
+  cex.main = 1.15
+)
 plot(dc_win, add = TRUE, border = "white", lwd = 1.5)
 
 ```
 
 
 
+
+
+
+
 ```{r}
+#| label: morans-i-calc
 
 
 tracts_agg <- dc_tracts |> 
@@ -201,93 +184,152 @@ tracts_agg <- tracts_agg |>
     cluster = ifelse(lisa_p < 0.05, as.character(quadrant), "Not Significant")
   )
 
+tibble(
+  `Moran's I`       = round(global_mi$estimate[["Moran I statistic"]], 4),
+  `Expected I`      = round(global_mi$estimate[["Expectation"]], 4),
+  `Variance`        = round(global_mi$estimate[["Variance"]], 5),
+  `Standard Deviate (Z)` = round(as.numeric(global_mi$statistic), 2),
+  `p-value`         = format.pval(global_mi$p.value, eps = 2.2e-16)
+) |>
+  kable()
+
+
+```
+
+```{r}
+
 ggplot(tracts_agg) +
   geom_sf(aes(fill = cluster), color = "white", linewidth = 0.2) +
   scale_fill_manual(
     values = c(
-      "High-High" = "#D55E00",
-      "Low-Low" = "#0072B2",
-      "High-Low" = "#E69F00",
-      "Low-High" = "#56B4E9",
+      "High-High"       = "#D55E00",
+      "Low-Low"         = "#0072B2",
+      "High-Low"        = "#E69F00",
+      "Low-High"        = "#56B4E9",
       "Not Significant" = "grey88"
     )
   ) +
   labs(
-    title = "Local Moran's I (LISA) Clusters: 311 Parking Enforcement Density",
+    title    = "Local Moran's I (LISA) Clusters: Parking Enforcement Density",
     subtitle = "September–October 2026 (p < 0.05)",
-    fill = "LISA Cluster"
+    fill     = "LISA Cluster"
   ) +
-  theme_void()
+  theme_void() +
+  theme(
+    plot.title    = element_text(face = "bold", size = 13, hjust = 0.5),
+    plot.subtitle = element_text(size = 10, hjust = 0.5, margin = margin(b = 8))
+  )
 
 ```
 
 High Global Moran's I of ~0.61 confirms the strong positive spatial autocorrelation in 311 Parking Enforcement request density across D.C. Census tracts—high-request tracts cluster next to other high-request tracts rather than occurring uniformly at random.
 
-
-
-```{r}
-
-#cat("Tract columns:\n"); print(names(dc_tracts))
-#cat("Road columns:\n"); print(names(roads))
-
-metro_coords <- st_coordinates(metro_entrances)
-metro_ppp <- ppp(x = metro_coords[, 1], y = metro_coords[, 2], window = dc_win)
-dist_metro_im <- distmap(metro_ppp)
-
-
-roads_crop <- st_crop(roads, dc_boundary) |> 
-  st_cast("MULTILINESTRING") |> 
-  st_cast("LINESTRING", warn = FALSE)
-
-
-roads_psp <- as.psp(st_geometry(roads_crop), window = dc_win)
-road_dens_im <- density(roads_psp, sigma = 500, dimyx = 128)
-dist_metro_im <- distmap(metro_ppp, dimyx = 128)
-
-par(mfrow = c(1, 2))
-plot(dist_metro_im, main = "Distance to Metro (m)")
-plot(road_dens_im, main = "Roadway Density (500m)")
-par(mfrow = c(1, 1))
-
-# 4. Fit Inhomogeneous Poisson Point Process Model (first-order intensity)
-ppm_fit <- ppm(ppp_so_unique ~ dist_metro_im + road_dens_im, nd = 80)
-summary(ppm_fit)
-```
-
-```{r}
-
-
-
-
-
-```
-
-```{r}
-#| label: plot-area
-
-
-
-
-```
-
-
-
 ## Hypothesis Testing (Regression)
 
+To test $\mathcal{H}_1$, we model log spatial intensity as a linear function of distance to the nearest WMATA Metro station entrance and local roadway network density:$$\log \lambda(u) = \beta_0 + \beta_1 \text{DistMetro}(u) + \beta_2 \text{RoadDens}(u)$$
+
 ```{r}
-#| label: load-regression-data
+#| label: fit-ppm
+if (!file.exists("data/covariates_psp.rds")) {
+  metro_coords  <- st_coordinates(metro_entrances)
+  metro_ppp     <- ppp(x = metro_coords[, 1], y = metro_coords[, 2], window = dc_win)
+  dist_metro_im <- distmap(metro_ppp, dimyx = 128)
+
+  roads_crop <- st_crop(roads, dc_boundary) |>
+    st_cast("MULTILINESTRING") |>
+    st_cast("LINESTRING", warn = FALSE)
+
+  roads_psp    <- as.psp(st_geometry(roads_crop), window = dc_win)
+  road_dens_im <- density(roads_psp, sigma = 500, dimyx = 128)
+
+  saveRDS(list(dist_metro = dist_metro_im, road_dens = road_dens_im), "data/covariates_psp.rds")
+} else {
+  covs          <- readRDS("data/covariates_psp.rds")
+  dist_metro_im <- covs$dist_metro
+  road_dens_im  <- covs$road_dens
+}
+
+ppm_fit <- ppm(ppp_so_unique ~ dist_metro_im + road_dens_im, nd = 80)
+```
+
+# Graphing 
+```{r}
+#| label: fig-covariates
+#| fig-width: 10
+#| fig-height: 4.8
+#| fig-cap: "First-order spatial covariate surfaces: Euclidean distance to nearest WMATA Metro station entrance (left) and roadway network density with a 500m Gaussian kernel (right)."
+
+par(mfrow = c(1, 2), mar = c(1, 1, 3, 3.5))
+plot(dist_metro_im, main = "Distance to Metro (m)", cex.main = 1.1)
+plot(road_dens_im, main = "Roadway Density (500m)", cex.main = 1.1)
+par(mfrow = c(1, 1))
 
 ```
 
 ```{r}
-#| label: plot-regression
+#| label: tbl-ppm
+#| tbl-cap: "Inhomogeneous Poisson Point Process (PPM) maximum likelihood estimates for 311 Parking Enforcement intensity."
+
+summary(ppm_fit)$coefs |>
+  as.data.frame() |>
+  rownames_to_column("Covariate") |>
+  mutate(
+    Covariate = recode(
+      Covariate,
+      "(Intercept)"   = "Intercept",
+      "dist_metro_im" = "Distance to Metro Entrance (m)",
+      "road_dens_im"  = "Roadway Network Density (500m)"
+    )
+  ) |>
+  kable(digits = 5)
+
+```
+
+```{r}
+#| label: pcf-sim
+#| 
+if (!file.exists("data/pcf_env.rds")) {
+  set.seed(6750)
+  pcf_env <- envelope(
+    ppm_fit,
+    fun        = pcfinhom,
+    nsim       = 999,
+    r          = seq(0, 600, by = 25),
+    correction = "translate",
+    verbose    = FALSE
+  )
+  saveRDS(pcf_env, "data/pcf_env.rds")
+} else {
+  pcf_env <- readRDS("data/pcf_env.rds")
+}
+```
+
+
+
+```{r}
+#| label: fig-pcf
+#| fig-width: 8.5
+#| fig-height: 5
+#| fig-cap: "Observed Inhomogeneous Pairwise Correlation Function g_inhom(r) compared against the pointwise envelope of 999 Monte Carlo simulations under the fitted first-order inhomogeneous Poisson null model."
+
+par(mar = c(4.5, 4.5, 3, 1.5))
+plot(
+  pcf_env,
+  main     = "Inhomogeneous PCF vs. 999 Null Simulations",
+  xlab     = "Distance r (meters)",
+  ylab     = expression(g[inhom](r)),
+  xlim     = c(25, 600),
+  cex.main = 1.15
+)
 
 ```
 
 ## Discussion
 
+The empirical results confirm that both first-order urban infrastructure and second-order local interactions shape parking enforcement demand in Washington, D.C.:First-Order Infrastructure Pull ($\mathcal{H}_1$): Transit hubs and dense street networks substantially elevate baseline request intensity, capturing macro-level differences between D.C.'s commercial core and outer residential neighborhoods.Localized Second-Order Spillover ($\mathcal{H}_2$): Even after controlling for Metro proximity and roadway density, the observed inhomogeneous Pairwise Correlation Function $\hat{g}_{\text{inhom}}^{\text{obs}}(r)$ lies decisively above the upper bound of the 999-simulation null envelope ($p = 0.001$) from $r = 25\text{ m}$ out to approximately $550\text{ m}$. At a single-block scale ($r = 25\text{ m}$), observed pair intensity reaches $\hat{g}_{\text{inhom}}(25) \approx 4.15$—more than double the upper simulation bound of $1.90$ (simulation mean $\approx 1.70$)—before decaying steadily and merging into the null envelope around $575\text{–}600\text{ m}$ (roughly 4 to 5 D.C. blocks).
 
+Substantively, this ~550-meter clustering horizon indicates that while macro-scale neighborhood differences beyond $600\text{ m}$ are well explained by transit and roadway structure, block-level curbside congestion is self-reinforcing: double-parked delivery vehicles, obstructed loading zones, and blocked bike lanes trigger localized clusters of adjacent complaints. Methodologically, the fact that the null simulation mean $\bar{g}_{\text{inhom}}(r)$ sits near $\approx 1.70$ rather than $1.0$ also indicates unmeasured micro-scale first-order heterogeneity—such as commercial retail zoning, metered curb space, and neighborhood differences in 311 reporting propensity—that remains outside the baseline two-covariate ppm specification.
 
 ## Conclusion
 
-
+This study demonstrates that 311 Parking Enforcement requests in Washington, D.C. exhibit both strong first-order attraction to Metro stations and dense roadway grids and statistically significant second-order clustering within a $\sim 550\text{ m}$ block-level radius. For municipal operations, these findings suggest that pairing static corridor patrol assignments near Metro hubs with dynamic, block-level rapid response when initial curbside bottlenecks are reported could curb cascading congestion.
