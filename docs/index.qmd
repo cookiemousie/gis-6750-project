@@ -1,16 +1,16 @@
 ---
-title: "Coup-Proofing via Capital Relocation"
+title: "Spatial Clustering of DC Parking Enforcement Requests"
 subtitle: "PPOL 6805 / DSAN 6750: GIS for Spatial Data Science"
 authors:
-  - name: Jeff Jacobs
-    email: jj1088@georgetown.edu
+  - name: Jacob Meyer
+    email: jm3756@georgetown.edu
     affiliation: Georgetown University
     corresponding: true
-df-print: kable
-bibliography: GIS_Manuscript.bib
-csl: chicago-17-no-url.csl
-title-block-banner: "#E69F0095"
-title-block-banner-color: "black"
+#df-print: kable
+#bibliography: GIS_Manuscript.bib
+#csl: chicago-17-no-url.csl
+#title-block-banner: "#E69F0095"
+#title-block-banner-color: "black"
 format:
   html:
     df-print: kable

@@ -1,16 +1,16 @@
 ---
-title: "Coup-Proofing via Capital Relocation"
+title: "Spatial Clustering of DC Parking Enforcement Requests"
 subtitle: "PPOL 6805 / DSAN 6750: GIS for Spatial Data Science"
 authors:
-  - name: Jeff Jacobs
-    email: jj1088@georgetown.edu
+  - name: Jacob Meyer
+    email: jm3756@georgetown.edu
     affiliation: Georgetown University
     corresponding: true
-df-print: kable
-bibliography: GIS_Manuscript.bib
-csl: chicago-17-no-url.csl
-title-block-banner: "#E69F0095"
-title-block-banner-color: "black"
+#df-print: kable
+#bibliography: GIS_Manuscript.bib
+#csl: chicago-17-no-url.csl
+#title-block-banner: "#E69F0095"
+#title-block-banner-color: "black"
 format:
   html:
     df-print: kable
@@ -80,58 +80,214 @@ Here we plot the base GIS objects we're analyzing: the location of each **capita
 library(tidyverse) |> suppressPackageStartupMessages()
 library(sf) |> suppressPackageStartupMessages()
 library(mapview) |> suppressPackageStartupMessages()
+library(spatstat)
+library(spdep)
+
+
 # Fixes "API Key Required" message
+
+
 mapviewOptions(basemaps = c("Esri.WorldGrayCanvas","Stadia.AlidadeSmoothDark","OpenStreetMap", "Esri.WorldImagery", "OpenTopoMap"))
 library(units) |> suppressPackageStartupMessages()
 cb_palette <- c("#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7")
+
+
+```
+
+
+
+
+```{r}
+#| label: load-data-eda
+#| eval: false
+setwd("~/gis-6750-project")
+raw_311 <- st_read("data/311_City_Service_Requests_in_2026.geojson")
+
+```
+
+
+```{r}
+#| eval: false
+
+
+raw_311 |> 
+  st_drop_geometry() |> 
+  count(SERVICECODEDESCRIPTION, sort = TRUE) |> 
+  head(15)
+
+raw_311 |> 
+  filter(SERVICECODEDESCRIPTION == "Parking Enforcement") |> 
+  st_drop_geometry() |> 
+  mutate(month = floor_date(ymd_hms(ADDDATE), "month")) |> 
+  count(month)
+
+dc_boundary <- st_read("data/Washington_DC_Administrative_Boundary.geojson") |> 
+  st_transform(26985)
+
+#limiting our data only to parking enforcement and within DC boundaries
+parking_ytd <- raw_311 |> 
+  filter(SERVICECODEDESCRIPTION == "Parking Enforcement") |> 
+  mutate(add_date = parse_date_time(ADDDATE, orders = c("ymd HMS", "ymd"))) |> 
+  st_transform(26985) |> 
+  st_filter(dc_boundary, .predicate = st_within)
+
+#based upon counts and to reduce size when doing monte carlo sims, let's filter just to Sep & October 
+parking_sep_oct <- parking_ytd |> 
+  filter(month(add_date) %in% c(9, 10))
+
+nrow(parking_sep_oct)
+
+st_write(parking_sep_oct, "data/parking_sep_oct.gpkg", delete_dsn = TRUE)
+```
+
+
+
+
+```{r}
+
+#load our layers and project to EPSH:26985
+dc_boundary     <- st_read("data/Washington_DC_Administrative_Boundary.geojson", quiet = TRUE) |> st_transform(26985)
+parking_sep_oct <- st_read("data/parking_sep_oct.gpkg", quiet = TRUE)
+dc_tracts       <- st_read("data/DC_Census_Tract.geojson", quiet = TRUE) |> st_transform(26985)
+metro_entrances <- st_read("data/Metro_Station_Entrances_in_DC.geojson", quiet = TRUE) |> st_transform(26985)
+roads           <- st_read("data/Roadway_Block.geojson", quiet = TRUE) |> st_transform(26985)
+
 ```
 
 ```{r}
-#| label: load-eda
-merged_long_sf <- readRDS("data/merged_long_sf.rds")
-mapview(merged_long_sf, zcol="name", cex=4, label="geounit")
+#Build spatstat point pattern (ppp) & plot kernel intensity
+dc_win <- dc_boundary |> 
+  st_simplify(dTolerance = 25) |> 
+  as.owin()
+coords <- st_coordinates(parking_sep_oct)
+
+ppp_so <- ppp(x = coords[, 1], y = coords[, 2], window = dc_win)
+ppp_so_unique <- unique(ppp_so)
+
+cat("Total Sep-Oct points:", npoints(ppp_so), "| Unique locations:", npoints(ppp_so_unique), "\n")
+
+kde_so <- density(ppp_so_unique, sigma = 500)
+plot(kde_so, main = "311 Parking Enforcement Intensity (Sep–Oct 2026, 500m Bandwidth)")
+plot(dc_win, add = TRUE, border = "white", lwd = 1.5)
+
 ```
 
-We then construct an **area-normalized** measure of capital-centroid distance $\text{dist}^{\textsf{AN}}$, using the formula
 
-$$
-\text{dist}^{\textsf{AN}}_i = \text{dist}_i / \sqrt{\text{area}_i}.
-$$
 
-A plot of this measure by country looks as follows:
+```{r}
+
+
+tracts_agg <- dc_tracts |> 
+  mutate(
+    area_sqkm = as.numeric(st_area(geometry)) / 1e6,
+    req_count = lengths(st_intersects(geometry, parking_sep_oct)),
+    req_per_sqkm = req_count / area_sqkm
+  ) |> 
+  filter(area_sqkm > 0)
+
+nb_tracts <- poly2nb(tracts_agg, queen = TRUE)
+lw_tracts <- nb2listw(nb_tracts, style = "W", zero.policy = TRUE)
+
+# Global Moran's I
+global_mi <- moran.test(tracts_agg$req_per_sqkm, lw_tracts, zero.policy = TRUE)
+print(global_mi)
+
+# Local Moran's I (LISA)
+lisa <- localmoran(tracts_agg$req_per_sqkm, lw_tracts, zero.policy = TRUE)
+tracts_agg <- tracts_agg |> 
+  mutate(
+    lisa_p = lisa[, "Pr(z != E(Ii))"],
+    quadrant = attr(lisa, "quadr")$mean,
+    cluster = ifelse(lisa_p < 0.05, as.character(quadrant), "Not Significant")
+  )
+
+ggplot(tracts_agg) +
+  geom_sf(aes(fill = cluster), color = "white", linewidth = 0.2) +
+  scale_fill_manual(
+    values = c(
+      "High-High" = "#D55E00",
+      "Low-Low" = "#0072B2",
+      "High-Low" = "#E69F00",
+      "Low-High" = "#56B4E9",
+      "Not Significant" = "grey88"
+    )
+  ) +
+  labs(
+    title = "Local Moran's I (LISA) Clusters: 311 Parking Enforcement Density",
+    subtitle = "September–October 2026 (p < 0.05)",
+    fill = "LISA Cluster"
+  ) +
+  theme_void()
+
+```
+
+High Global Moran's I of ~0.61 confirms the strong positive spatial autocorrelation in 311 Parking Enforcement request density across D.C. Census tracts—high-request tracts cluster next to other high-request tracts rather than occurring uniformly at random.
+
+
+
+```{r}
+
+#cat("Tract columns:\n"); print(names(dc_tracts))
+#cat("Road columns:\n"); print(names(roads))
+
+metro_coords <- st_coordinates(metro_entrances)
+metro_ppp <- ppp(x = metro_coords[, 1], y = metro_coords[, 2], window = dc_win)
+dist_metro_im <- distmap(metro_ppp)
+
+
+roads_crop <- st_crop(roads, dc_boundary) |> 
+  st_cast("MULTILINESTRING") |> 
+  st_cast("LINESTRING", warn = FALSE)
+
+
+roads_psp <- as.psp(st_geometry(roads_crop), window = dc_win)
+road_dens_im <- density(roads_psp, sigma = 500, dimyx = 128)
+dist_metro_im <- distmap(metro_ppp, dimyx = 128)
+
+par(mfrow = c(1, 2))
+plot(dist_metro_im, main = "Distance to Metro (m)")
+plot(road_dens_im, main = "Roadway Density (500m)")
+par(mfrow = c(1, 1))
+
+# 4. Fit Inhomogeneous Poisson Point Process Model (first-order intensity)
+ppm_fit <- ppm(ppp_so_unique ~ dist_metro_im + road_dens_im, nd = 80)
+summary(ppm_fit)
+```
+
+```{r}
+
+
+
+
+
+```
 
 ```{r}
 #| label: plot-area
-merged_area_sf <- readRDS("data/merged_area_sf.rds")
-# Uncomment to export to geojson
-# merged_area_sf |> st_write("data/merged_area_sf.geojson")
-mapview(merged_area_sf, zcol="scaled_dist")
+
+
+
+
 ```
 
-If the data was too big for `mapview`, the following is the same map hosted on ArcGIS and embedded here:
 
-<!-- Add custom element to <body> of your page -->
-<arcgis-embedded-map style="height:600px;width:100%;" item-id="138b4cf3f5e54863bd76d97b515124b1" theme="light" heading-enabled legend-enabled share-enabled center="12.539048194882033,32.107397539485724"scale="147914381.8978885" portal-url="https://georgetownuniv.maps.arcgis.com"></arcgis-embedded-map>
 
 ## Hypothesis Testing (Regression)
 
 ```{r}
 #| label: load-regression-data
-merged_sub_sf <- readRDS("data/merged_sub_sf.rds")
-merged_sub_sf |> head()
+
 ```
 
 ```{r}
 #| label: plot-regression
-merged_sub_sf |> ggplot(aes(x=scaled_dist, y=total_score, label=NAME_ENGLI)) +
-  geom_point() +
-  geom_smooth(method='lm', formula= y~x) +
-  geom_text(size=4, nudge_y = 0.075) +
-  theme_classic()
+
 ```
 
 ## Discussion
 
+
+
 ## Conclusion
 
-Our evidence indicates that the spatial dynamics of **conflict** differ from the spatial dynamics of **misgovernance**.
+
