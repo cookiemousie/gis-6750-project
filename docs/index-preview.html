@@ -163,7 +163,7 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d84fc1f544aecb235607aaa34063e6cc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e42a9a29c4742602d50cf51b92eb8ae7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -184,7 +184,6 @@
 background: #40468395;
       }
 </style>  <script type="module" src="https://js.arcgis.com/4.34/embeddable-components/"></script>   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script> 
-        <link rel="stylesheet" href="style.css">
       <meta name="citation_title" content="Spatial Clustering of DC Parking Enforcement Requests">
 <meta name="citation_author" content="Jacob Meyer">
 <meta name="citation_language" content="en">
@@ -203,7 +202,7 @@ background: #40468395;
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">Spatial Clustering of DC Parking Enforcement Requests</h1>
-            <p class="subtitle lead">PPOL 6805 / DSAN 6750: GIS for Spatial Data Science</p>
+            <p class="subtitle lead">DSAN 6750: GIS for Spatial Data Science</p>
           </div>
 
     
@@ -245,18 +244,15 @@ background: #40468395;
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
-  <li><a href="#literature-review" id="toc-literature-review" class="nav-link" data-scroll-target="#literature-review">Literature Review</a></li>
+  <li><a href="#background-conceptual-framework" id="toc-background-conceptual-framework" class="nav-link" data-scroll-target="#background-conceptual-framework">Background &amp; Conceptual Framework</a></li>
   <li><a href="#methodology" id="toc-methodology" class="nav-link" data-scroll-target="#methodology">Methodology</a>
   <ul class="collapse">
   <li><a href="#data-sources-preprocessing" id="toc-data-sources-preprocessing" class="nav-link" data-scroll-target="#data-sources-preprocessing">Data Sources &amp; Preprocessing</a></li>
   </ul></li>
   <li><a href="#exploratory-data-analysis-eda" id="toc-exploratory-data-analysis-eda" class="nav-link" data-scroll-target="#exploratory-data-analysis-eda">Exploratory Data Analysis (EDA)</a></li>
   <li><a href="#hypothesis-testing-regression" id="toc-hypothesis-testing-regression" class="nav-link" data-scroll-target="#hypothesis-testing-regression">Hypothesis Testing (Regression)</a></li>
-  <li><a href="#graphing" id="toc-graphing" class="nav-link" data-scroll-target="#graphing">Graphing</a>
-  <ul class="collapse">
   <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
-  </ul></li>
   </ul>
 </nav>
 </div>
@@ -269,13 +265,13 @@ background: #40468395;
 <p>Curbside space in dense urban cores is a scarce public asset contested by commuters, commercial delivery operators, transit buses, and cyclists. In Washington, D.C., residents and visitors report illegal parking, obstructed bike lanes, and blocked alleys or loading zones through the municipal 311 service request system. For the Department of Public Works (DPW) and the District Department of Transportation (DDOT), knowing whether enforcement demand merely mirrors static urban infrastructure or exhibits self-reinforcing spatial spillover is essential for deploying enforcement officers and redesigning curb regulations.</p>
 <p>Using a case study of Washington, D.C., this project decomposes the spatial distribution of 311 Parking Enforcement requests into <strong>first-order</strong> and <strong>second-order</strong> spatial properties:</p>
 <ol type="1">
-<li><strong>First-Order Hypothesis (<span class="math inline">\(\mathcal{H}_1\)</span> — Inhomogeneous Intensity):</strong> The baseline spatial intensity <span class="math inline">\(\lambda(u)\)</span> of 311 Parking Enforcement requests varies systematically across the District as a function of underlying urban infrastructure—specifically increasing near <strong>WMATA Metro station entrances</strong> (commuter drop-off and park-and-ride bottlenecks) and in areas of higher <strong>roadway network density</strong>.</li>
-<li><strong>Second-Order Hypothesis (<span class="math inline">\(\mathcal{H}_2\)</span> — Residual Spatial Clustering):</strong> Conditional on first-order infrastructure covariates, 311 Parking Enforcement requests exhibit positive <strong>second-order clustering</strong> (<span class="math inline">\(g_{\text{inhom}}(r) &gt; 1\)</span>) at micro-scale distances (<span class="math inline">\(r &lt; 550\text{ m}\)</span>), reflecting localized curbside congestion spillovers (e.g., double-parking around blocked loading zones) and corridor-level enforcement dynamics.</li>
+<li><strong>First-Order Hypothesis (</strong><span class="math inline">\(\mathcal{H}_1\)</span> — Inhomogeneous Intensity): The baseline spatial intensity <span class="math inline">\(\lambda(u)\)</span> of 311 Parking Enforcement requests varies systematically across the District as a function of underlying urban infrastructure—specifically increasing near <strong>WMATA Metro station entrances</strong> (commuter drop-off and park-and-ride bottlenecks) and in areas of higher <strong>roadway network density</strong>.</li>
+<li><strong>Second-Order Hypothesis (</strong><span class="math inline">\(\mathcal{H}_2\)</span> — Residual Spatial Clustering): Conditional on first-order infrastructure covariates, 311 Parking Enforcement requests exhibit positive <strong>second-order clustering</strong> (<span class="math inline">\(g_{\text{inhom}}(r) &gt; 1\)</span>) at micro-scale distances (<span class="math inline">\(r &lt; 550\text{ m}\)</span>), reflecting localized curbside congestion spillovers (e.g., double-parking around blocked loading zones) and corridor-level enforcement dynamics.</li>
 </ol>
 </section>
-<section id="literature-review" class="level2">
-<h2 class="anchored" data-anchor-id="literature-review">Literature Review</h2>
-<p>Spatial point pattern analysis distinguishes between <strong>first-order effects</strong>, where event intensity varies across space due to exogenous environmental or infrastructural covariates, and <strong>second-order effects</strong>, where events interact directly through attraction (clustering) or inhibition (dispersion) (Diggle 2013; Baddeley, Rubak, and Turner 2015). In urban policy research, conflating these two mechanisms can misdirect interventions: clustering driven purely by commercial density calls for macro-level infrastructure allocation, whereas true second-order interaction points to localized behavioral contagion or enforcement spillovers.</p>
+<section id="background-conceptual-framework" class="level2">
+<h2 class="anchored" data-anchor-id="background-conceptual-framework">Background &amp; Conceptual Framework</h2>
+<p>Spatial point pattern analysis distinguishes between <strong>first-order effects</strong>, where event intensity varies across space due to exogenous environmental or infrastructural covariates, and <strong>second-order effects</strong>, where events interact directly through attraction (clustering) or inhibition (dispersion). In urban policy research, conflating these two mechanisms can misdirect interventions: clustering driven purely by commercial density calls for macro-level infrastructure allocation, whereas true second-order interaction points to localized behavioral contagion or enforcement spillovers.</p>
 <p>Within urban analytics, municipal 311 service requests are widely used as high-resolution proxies for localized neighborhood disorder and infrastructure stress, though researchers note that reporting intensity reflects both underlying physical conditions and civic reporting propensity. Standard global and local spatial autocorrelation metrics—such as Global Moran’s <span class="math inline">\(I\)</span> and Local Indicators of Spatial Association (LISA) —detect areal concentration across administrative polygons but cannot separate covariate-driven heterogeneity from inter-event dependence. Inhomogeneous second-order summary statistics, particularly the <strong>Inhomogeneous Pairwise Correlation Function</strong> <span class="math inline">\(g_{\text{inhom}}(r)\)</span> evaluated against Monte Carlo envelopes of a fitted Poisson point process, resolve this limitation by testing whether short-range clustering persists after conditioning on first-order spatial intensity.</p>
 </section>
 <section id="methodology" class="level2">
@@ -284,7 +280,7 @@ background: #40468395;
 <h3 class="anchored" data-anchor-id="data-sources-preprocessing">Data Sources &amp; Preprocessing</h3>
 <p>All spatial datasets were retrieved from <strong>Open Data DC</strong> and projected to <strong>NAD83 / Maryland State Plane Meters (<code>EPSG:26985</code>)</strong> so that all distances, kernel bandwidths, and areas are measured in meters:</p>
 <ul>
-<li><strong>311 City Service Requests (2026 YTD):</strong> From 473,653 municipal 311 records, roughly 55,000 correspond to <code>SERVICECODEDESCRIPTION == "Parking Enforcement"</code>. To capture a consistent fall commuter and academic-year traffic regime while keeping 999 Monte Carlo simulations computationally tractable, the sample is scoped to <strong>September–October 2026</strong> (<span class="math inline">\(N = 11,370\)</span> requests within the District boundary). Deduplicating exact coordinate overlaps yields <strong><span class="math inline">\(6,167\)</span> unique spatial locations</strong>, preventing artificial zero-distance spikes from repeat calls at identical addresses.</li>
+<li><strong>311 City Service Requests (2026 YTD):</strong> From 473,653 municipal 311 records, roughly 55,000 correspond to <code>SERVICECODEDESCRIPTION == "Parking Enforcement"</code>. To capture a consistent fall commuter and academic-year traffic regime while keeping 999 Monte Carlo simulations computationally tractable, the sample is scoped to <strong>September–October 2026</strong> (<span class="math inline">\(N = 11,370\)</span> requests within the District boundary). Deduplicating exact coordinate overlaps yields <span class="math inline">\(6,167\)</span> unique spatial locations, preventing artificial zero-distance spikes from repeat calls at identical addresses.</li>
 <li><strong>Administrative Boundary &amp; Census Tracts:</strong> The Washington, D.C. boundary polygon (simplified with a <span class="math inline">\(25\text{ m}\)</span> tolerance to form a clean <code>spatstat</code> <code>owin</code> observation window) and 2020 Census tract polygons for areal aggregation.</li>
 <li><strong>First-Order Spatial Covariates:</strong> WMATA Metro station entrance points (<code>Metro_Station_Entrances_in_DC</code>) and District street segments (<code>Roadway_Block</code>).</li>
 </ul>
@@ -467,42 +463,26 @@ Figure&nbsp;1: Kernel-smoothed spatial intensity of deduplicated 311 Parking Enf
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>nb_tracts <span class="ot">&lt;-</span> <span class="fu">poly2nb</span>(tracts_agg, <span class="at">queen =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>lw_tracts <span class="ot">&lt;-</span> <span class="fu">nb2listw</span>(nb_tracts, <span class="at">style =</span> <span class="st">"W"</span>, <span class="at">zero.policy =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Global Moran's I</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="co">#global Moran's I</span></span>
 <span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>global_mi <span class="ot">&lt;-</span> <span class="fu">moran.test</span>(tracts_agg<span class="sc">$</span>req_per_sqkm, lw_tracts, <span class="at">zero.policy =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(global_mi)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-    Moran I test under randomisation
-
-data:  tracts_agg$req_per_sqkm  
-weights: lw_tracts    
-
-Moran I statistic standard deviate = 15.235, p-value &lt; 2.2e-16
-alternative hypothesis: greater
-sample estimates:
-Moran I statistic       Expectation          Variance 
-      0.614351126      -0.004878049       0.001651982 </code></pre>
-</div>
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Local Moran's I (LISA)</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>lisa <span class="ot">&lt;-</span> <span class="fu">localmoran</span>(tracts_agg<span class="sc">$</span>req_per_sqkm, lw_tracts, <span class="at">zero.policy =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>tracts_agg <span class="ot">&lt;-</span> tracts_agg <span class="sc">|&gt;</span> </span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">lisa_p =</span> lisa[, <span class="st">"Pr(z != E(Ii))"</span>],</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">quadrant =</span> <span class="fu">attr</span>(lisa, <span class="st">"quadr"</span>)<span class="sc">$</span>mean,</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">cluster =</span> <span class="fu">ifelse</span>(lisa_p <span class="sc">&lt;</span> <span class="fl">0.05</span>, <span class="fu">as.character</span>(quadrant), <span class="st">"Not Significant"</span>)</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Moran's I</span><span class="st">`</span>       <span class="ot">=</span> <span class="fu">round</span>(global_mi<span class="sc">$</span>estimate[[<span class="st">"Moran I statistic"</span>]], <span class="dv">4</span>),</span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Expected I</span><span class="st">`</span>      <span class="ot">=</span> <span class="fu">round</span>(global_mi<span class="sc">$</span>estimate[[<span class="st">"Expectation"</span>]], <span class="dv">4</span>),</span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Variance</span><span class="st">`</span>        <span class="ot">=</span> <span class="fu">round</span>(global_mi<span class="sc">$</span>estimate[[<span class="st">"Variance"</span>]], <span class="dv">5</span>),</span>
-<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Standard Deviate (Z)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">as.numeric</span>(global_mi<span class="sc">$</span>statistic), <span class="dv">2</span>),</span>
-<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">p-value</span><span class="st">`</span>         <span class="ot">=</span> <span class="fu">format.pval</span>(global_mi<span class="sc">$</span>p.value, <span class="at">eps =</span> <span class="fl">2.2e-16</span>)</span>
-<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="co">#local Moran's I (LISA)</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>lisa <span class="ot">&lt;-</span> <span class="fu">localmoran</span>(tracts_agg<span class="sc">$</span>req_per_sqkm, lw_tracts, <span class="at">zero.policy =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>tracts_agg <span class="ot">&lt;-</span> tracts_agg <span class="sc">|&gt;</span> </span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">lisa_p =</span> lisa[, <span class="st">"Pr(z != E(Ii))"</span>],</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">quadrant =</span> <span class="fu">attr</span>(lisa, <span class="st">"quadr"</span>)<span class="sc">$</span>mean,</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">cluster =</span> <span class="fu">ifelse</span>(lisa_p <span class="sc">&lt;</span> <span class="fl">0.05</span>, <span class="fu">as.character</span>(quadrant), <span class="st">"Not Significant"</span>)</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Moran's I</span><span class="st">`</span>       <span class="ot">=</span> <span class="fu">round</span>(global_mi<span class="sc">$</span>estimate[[<span class="st">"Moran I statistic"</span>]], <span class="dv">4</span>),</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Expected I</span><span class="st">`</span>      <span class="ot">=</span> <span class="fu">round</span>(global_mi<span class="sc">$</span>estimate[[<span class="st">"Expectation"</span>]], <span class="dv">4</span>),</span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Variance</span><span class="st">`</span>        <span class="ot">=</span> <span class="fu">round</span>(global_mi<span class="sc">$</span>estimate[[<span class="st">"Variance"</span>]], <span class="dv">5</span>),</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Standard Deviate (Z)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">as.numeric</span>(global_mi<span class="sc">$</span>statistic), <span class="dv">2</span>),</span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">p-value</span><span class="st">`</span>         <span class="ot">=</span> <span class="fu">format.pval</span>(global_mi<span class="sc">$</span>p.value, <span class="at">eps =</span> <span class="fl">2.2e-16</span>)</span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -530,27 +510,28 @@ Moran I statistic       Expectation          Variance
 <div class="cell-container code-fold"><div class="cell-decorator"><pre>In [6]:</pre></div><div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tracts_agg) <span class="sc">+</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> cluster), <span class="at">color =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"High-High"</span>       <span class="ot">=</span> <span class="st">"#D55E00"</span>,</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Low-Low"</span>         <span class="ot">=</span> <span class="st">"#0072B2"</span>,</span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"High-Low"</span>        <span class="ot">=</span> <span class="st">"#E69F00"</span>,</span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Low-High"</span>        <span class="ot">=</span> <span class="st">"#56B4E9"</span>,</span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Not Significant"</span> <span class="ot">=</span> <span class="st">"grey88"</span></span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">title    =</span> <span class="st">"Local Moran's I (LISA) Clusters: Parking Enforcement Density"</span>,</span>
-<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"September–October 2026 (p &lt; 0.05)"</span>,</span>
-<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill     =</span> <span class="st">"LISA Cluster"</span></span>
-<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>() <span class="sc">+</span></span>
-<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
-<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title    =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">13</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>),</span>
-<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">margin =</span> <span class="fu">margin</span>(<span class="at">b =</span> <span class="dv">8</span>))</span>
-<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Graphing of Local Moran's I</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tracts_agg) <span class="sc">+</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> cluster), <span class="at">color =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"High-High"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>,</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Low-Low"</span> <span class="ot">=</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"High-Low"</span> <span class="ot">=</span> <span class="st">"#E69F00"</span>,</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Low-High"</span> <span class="ot">=</span> <span class="st">"#56B4E9"</span>,</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Not Significant"</span> <span class="ot">=</span> <span class="st">"grey88"</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Local Moran's I (LISA) Clusters: Parking Enforcement Density"</span>,</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"September–October 2026 (p &lt; 0.05)"</span>,</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"LISA Cluster"</span></span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>() <span class="sc">+</span></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title    =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">13</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>),</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">margin =</span> <span class="fu">margin</span>(<span class="at">b =</span> <span class="dv">8</span>))</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="">
@@ -568,26 +549,26 @@ Moran I statistic       Expectation          Variance
 <div class="cell-container code-fold"><div class="cell-decorator"><pre>In [7]:</pre></div><div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="st">"data/covariates_psp.rds"</span>)) {</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  metro_coords  <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(metro_entrances)</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  metro_ppp     <span class="ot">&lt;-</span> <span class="fu">ppp</span>(<span class="at">x =</span> metro_coords[, <span class="dv">1</span>], <span class="at">y =</span> metro_coords[, <span class="dv">2</span>], <span class="at">window =</span> dc_win)</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  dist_metro_im <span class="ot">&lt;-</span> <span class="fu">distmap</span>(metro_ppp, <span class="at">dimyx =</span> <span class="dv">128</span>)</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  roads_crop <span class="ot">&lt;-</span> <span class="fu">st_crop</span>(roads, dc_boundary) <span class="sc">|&gt;</span></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_cast</span>(<span class="st">"MULTILINESTRING"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_cast</span>(<span class="st">"LINESTRING"</span>, <span class="at">warn =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>  roads_psp    <span class="ot">&lt;-</span> <span class="fu">as.psp</span>(<span class="fu">st_geometry</span>(roads_crop), <span class="at">window =</span> dc_win)</span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>  road_dens_im <span class="ot">&lt;-</span> <span class="fu">density</span>(roads_psp, <span class="at">sigma =</span> <span class="dv">500</span>, <span class="at">dimyx =</span> <span class="dv">128</span>)</span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">saveRDS</span>(<span class="fu">list</span>(<span class="at">dist_metro =</span> dist_metro_im, <span class="at">road_dens =</span> road_dens_im), <span class="st">"data/covariates_psp.rds"</span>)</span>
-<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
-<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>  covs          <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"data/covariates_psp.rds"</span>)</span>
-<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>  dist_metro_im <span class="ot">&lt;-</span> covs<span class="sc">$</span>dist_metro</span>
-<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>  road_dens_im  <span class="ot">&lt;-</span> covs<span class="sc">$</span>road_dens</span>
-<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>ppm_fit <span class="ot">&lt;-</span> <span class="fu">ppm</span>(ppp_so_unique <span class="sc">~</span> dist_metro_im <span class="sc">+</span> road_dens_im, <span class="at">nd =</span> <span class="dv">80</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="st">"data/covariates_psp.rds"</span>)) {</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  metro_coords  <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(metro_entrances)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  metro_ppp     <span class="ot">&lt;-</span> <span class="fu">ppp</span>(<span class="at">x =</span> metro_coords[, <span class="dv">1</span>], <span class="at">y =</span> metro_coords[, <span class="dv">2</span>], <span class="at">window =</span> dc_win)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  dist_metro_im <span class="ot">&lt;-</span> <span class="fu">distmap</span>(metro_ppp, <span class="at">dimyx =</span> <span class="dv">128</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  roads_crop <span class="ot">&lt;-</span> <span class="fu">st_crop</span>(roads, dc_boundary) <span class="sc">|&gt;</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_cast</span>(<span class="st">"MULTILINESTRING"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_cast</span>(<span class="st">"LINESTRING"</span>, <span class="at">warn =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>  roads_psp    <span class="ot">&lt;-</span> <span class="fu">as.psp</span>(<span class="fu">st_geometry</span>(roads_crop), <span class="at">window =</span> dc_win)</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  road_dens_im <span class="ot">&lt;-</span> <span class="fu">density</span>(roads_psp, <span class="at">sigma =</span> <span class="dv">500</span>, <span class="at">dimyx =</span> <span class="dv">128</span>)</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">saveRDS</span>(<span class="fu">list</span>(<span class="at">dist_metro =</span> dist_metro_im, <span class="at">road_dens =</span> road_dens_im), <span class="st">"data/covariates_psp.rds"</span>)</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>  covs <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"data/covariates_psp.rds"</span>)</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>  dist_metro_im <span class="ot">&lt;-</span> covs<span class="sc">$</span>dist_metro</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>  road_dens_im <span class="ot">&lt;-</span> covs<span class="sc">$</span>road_dens</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>ppm_fit <span class="ot">&lt;-</span> <span class="fu">ppm</span>(ppp_so_unique <span class="sc">~</span> dist_metro_im <span class="sc">+</span> road_dens_im, <span class="at">nd =</span> <span class="dv">80</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: Values of the covariate 'road_dens_im' were NA or undefined at 0.03%
@@ -595,16 +576,13 @@ Moran I statistic       Expectation          Variance
 ppp_so_unique, trend = ~dist_metro_im + road_dens_im,</code></pre>
 </div>
 </div></div>
-</section>
-<section id="graphing" class="level1">
-<h1>Graphing</h1>
 <div class="cell-container code-fold"><div class="cell-decorator"><pre>In [8]:</pre></div><div id="cell-fig-covariates" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="fl">3.5</span>))</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dist_metro_im, <span class="at">main =</span> <span class="st">"Distance to Metro (m)"</span>, <span class="at">cex.main =</span> <span class="fl">1.1</span>)</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(road_dens_im, <span class="at">main =</span> <span class="st">"Roadway Density (500m)"</span>, <span class="at">cex.main =</span> <span class="fl">1.1</span>)</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="fl">3.5</span>))</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dist_metro_im, <span class="at">main =</span> <span class="st">"Distance to Metro (m)"</span>, <span class="at">cex.main =</span> <span class="fl">1.1</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(road_dens_im, <span class="at">main =</span> <span class="st">"Roadway Density (500m)"</span>, <span class="at">cex.main =</span> <span class="fl">1.1</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-covariates" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -622,18 +600,18 @@ Figure&nbsp;2: First-order spatial covariate surfaces: Euclidean distance to nea
 <div class="cell-container code-fold"><div class="cell-decorator"><pre>In [9]:</pre></div><div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(ppm_fit)<span class="sc">$</span>coefs <span class="sc">|&gt;</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">|&gt;</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rownames_to_column</span>(<span class="st">"Covariate"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Covariate =</span> <span class="fu">recode</span>(</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>      Covariate,</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"(Intercept)"</span>   <span class="ot">=</span> <span class="st">"Intercept"</span>,</span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"dist_metro_im"</span> <span class="ot">=</span> <span class="st">"Distance to Metro Entrance (m)"</span>,</span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"road_dens_im"</span>  <span class="ot">=</span> <span class="st">"Roadway Network Density (500m)"</span></span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(ppm_fit)<span class="sc">$</span>coefs <span class="sc">|&gt;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">|&gt;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rownames_to_column</span>(<span class="st">"Covariate"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Covariate =</span> <span class="fu">recode</span>(</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>      Covariate,</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"(Intercept)"</span>   <span class="ot">=</span> <span class="st">"Intercept"</span>,</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"dist_metro_im"</span> <span class="ot">=</span> <span class="st">"Distance to Metro Entrance (m)"</span>,</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"road_dens_im"</span>  <span class="ot">=</span> <span class="st">"Roadway Network Density (500m)"</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-container"><div class="cell-decorator"><pre>In [10]:</pre></div><div id="tbl-ppm" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -701,34 +679,34 @@ Table&nbsp;1: Inhomogeneous Poisson Point Process (PPM) maximum likelihood estim
 <div class="cell-container code-fold"><div class="cell-decorator"><pre>In [11]:</pre></div><div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="st">"data/pcf_env.rds"</span>)) {</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">6750</span>)</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  pcf_env <span class="ot">&lt;-</span> <span class="fu">envelope</span>(</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    ppm_fit,</span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">fun        =</span> pcfinhom,</span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">nsim       =</span> <span class="dv">999</span>,</span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">r          =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">600</span>, <span class="at">by =</span> <span class="dv">25</span>),</span>
-<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">correction =</span> <span class="st">"translate"</span>,</span>
-<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">verbose    =</span> <span class="cn">FALSE</span></span>
-<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">saveRDS</span>(pcf_env, <span class="st">"data/pcf_env.rds"</span>)</span>
-<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
-<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>  pcf_env <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"data/pcf_env.rds"</span>)</span>
-<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="st">"data/pcf_env.rds"</span>)) {</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">6750</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  pcf_env <span class="ot">&lt;-</span> <span class="fu">envelope</span>(</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    ppm_fit,</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">fun =</span> pcfinhom,</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">nsim =</span> <span class="dv">999</span>,</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">r =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">600</span>, <span class="at">by =</span> <span class="dv">25</span>),</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">correction =</span> <span class="st">"translate"</span>,</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">verbose =</span> <span class="cn">FALSE</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">saveRDS</span>(pcf_env, <span class="st">"data/pcf_env.rds"</span>)</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>  pcf_env <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"data/pcf_env.rds"</span>)</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div></div>
 <div class="cell-container code-fold"><div class="cell-decorator"><pre>In [12]:</pre></div><div id="cell-fig-pcf" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">4.5</span>, <span class="fl">4.5</span>, <span class="dv">3</span>, <span class="fl">1.5</span>))</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  pcf_env,</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">main     =</span> <span class="st">"Inhomogeneous PCF vs. 999 Null Simulations"</span>,</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab     =</span> <span class="st">"Distance r (meters)"</span>,</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab     =</span> <span class="fu">expression</span>(g[inhom](r)),</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlim     =</span> <span class="fu">c</span>(<span class="dv">25</span>, <span class="dv">600</span>),</span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">cex.main =</span> <span class="fl">1.15</span></span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">4.5</span>, <span class="fl">4.5</span>, <span class="dv">3</span>, <span class="fl">1.5</span>))</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  pcf_env,</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">"Inhomogeneous PCF vs. 999 Null Simulations"</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Distance r (meters)"</span>,</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="fu">expression</span>(g[inhom](r)),</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">25</span>, <span class="dv">600</span>),</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">cex.main =</span> <span class="fl">1.15</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-pcf" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -743,15 +721,15 @@ Figure&nbsp;3: Observed Inhomogeneous Pairwise Correlation Function g_inhom(r) c
 </div>
 </div>
 </div></div>
+</section>
 <section id="discussion" class="level2">
 <h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
-<p>DiscussionThe empirical results confirm that both first-order urban infrastructure and second-order local interactions shape parking enforcement demand in Washington, D.C.:First-Order Infrastructure Pull (<span class="math inline">\(\mathcal{H}_1\)</span>): Transit hubs and dense street networks substantially elevate baseline request intensity, capturing macro-level differences between D.C.’s commercial core and outer residential neighborhoods.Localized Second-Order Spillover (<span class="math inline">\(\mathcal{H}_2\)</span>): Even after controlling for Metro proximity and roadway density, the observed inhomogeneous Pairwise Correlation Function <span class="math inline">\(\hat{g}_{\text{inhom}}^{\text{obs}}(r)\)</span> lies decisively above the upper bound of the 999-simulation null envelope (<span class="math inline">\(p = 0.001\)</span>) from <span class="math inline">\(r = 25\text{ m}\)</span> out to approximately <span class="math inline">\(550\text{ m}\)</span>. At a single-block scale (<span class="math inline">\(r = 25\text{ m}\)</span>), observed pair intensity reaches <span class="math inline">\(\hat{g}_{\text{inhom}}(25) \approx 4.15\)</span>—more than double the upper simulation bound of <span class="math inline">\(1.90\)</span> (simulation mean <span class="math inline">\(\approx 1.70\)</span>)—before decaying steadily and merging into the null envelope around <span class="math inline">\(575\text{–}600\text{ m}\)</span> (roughly 4 to 5 D.C. blocks).</p>
+<p>The empirical results confirm that both first-order urban infrastructure and second-order local interactions shape parking enforcement demand in Washington, D.C. First-Order Infrastructure Pull (<span class="math inline">\(\mathcal{H}_1\)</span>): Transit hubs and dense street networks substantially elevate baseline request intensity, capturing macro-level differences between D.C.’s commercial core and outer residential neighborhoods. Localized Second-Order Spillover (<span class="math inline">\(\mathcal{H}_2\)</span>): Even after controlling for Metro proximity and roadway density, the observed inhomogeneous Pairwise Correlation Function <span class="math inline">\(\hat{g}_{\text{inhom}}^{\text{obs}}(r)\)</span> lies decisively above the upper bound of the 999-simulation null envelope (<span class="math inline">\(p = 0.001\)</span>) from <span class="math inline">\(r = 25\text{ m}\)</span> out to approximately <span class="math inline">\(550\text{ m}\)</span>. At a single-block scale (<span class="math inline">\(r = 25\text{ m}\)</span>), observed pair intensity reaches <span class="math inline">\(\hat{g}_{\text{inhom}}(25) \approx 4.15\)</span>—more than double the upper simulation bound of <span class="math inline">\(1.90\)</span> (simulation mean <span class="math inline">\(\approx 1.70\)</span>)—before decaying steadily and merging into the null envelope around <span class="math inline">\(575\text{–}600\text{ m}\)</span> (roughly 4 to 5 D.C. blocks).</p>
 <p>Substantively, this ~550-meter clustering horizon indicates that while macro-scale neighborhood differences beyond <span class="math inline">\(600\text{ m}\)</span> are well explained by transit and roadway structure, block-level curbside congestion is self-reinforcing: double-parked delivery vehicles, obstructed loading zones, and blocked bike lanes trigger localized clusters of adjacent complaints. Methodologically, the fact that the null simulation mean <span class="math inline">\(\bar{g}_{\text{inhom}}(r)\)</span> sits near <span class="math inline">\(\approx 1.70\)</span> rather than <span class="math inline">\(1.0\)</span> also indicates unmeasured micro-scale first-order heterogeneity—such as commercial retail zoning, metered curb space, and neighborhood differences in 311 reporting propensity—that remains outside the baseline two-covariate ppm specification.</p>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
 <p>This study demonstrates that 311 Parking Enforcement requests in Washington, D.C. exhibit both strong first-order attraction to Metro stations and dense roadway grids and statistically significant second-order clustering within a <span class="math inline">\(\sim 550\text{ m}\)</span> block-level radius. For municipal operations, these findings suggest that pairing static corridor patrol assignments near Metro hubs with dynamic, block-level rapid response when initial curbside bottlenecks are reported could curb cascading congestion.</p>
-</section>
 </section>
      </main>
 <!-- /main column -->  <script id="quarto-html-after-body" type="application/javascript">

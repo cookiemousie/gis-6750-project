@@ -1,12 +1,12 @@
 ---
 title: "Spatial Clustering of DC Parking Enforcement Requests"
-subtitle: "PPOL 6805 / DSAN 6750: GIS for Spatial Data Science"
+subtitle: "DSAN 6750: GIS for Spatial Data Science"
 authors:
   - name: Jacob Meyer
     email: jm3756@georgetown.edu
     affiliation: Georgetown University
     corresponding: true
-title-block-banner: "#40468395"
+title-block-banner: "#29891895"
 title-block-banner-color: "black"
 format:
   html:
@@ -30,12 +30,12 @@ Curbside space in dense urban cores is a scarce public asset contested by commut
 
 Using a case study of Washington, D.C., this project decomposes the spatial distribution of 311 Parking Enforcement requests into **first-order** and **second-order** spatial properties:
 
-1. **First-Order Hypothesis ($\mathcal{H}_1$ — Inhomogeneous Intensity):** The baseline spatial intensity $\lambda(u)$ of 311 Parking Enforcement requests varies systematically across the District as a function of underlying urban infrastructure—specifically increasing near **WMATA Metro station entrances** (commuter drop-off and park-and-ride bottlenecks) and in areas of higher **roadway network density**.
-2. **Second-Order Hypothesis ($\mathcal{H}_2$ — Residual Spatial Clustering):** Conditional on first-order infrastructure covariates, 311 Parking Enforcement requests exhibit positive **second-order clustering** ($g_{\text{inhom}}(r) > 1$) at micro-scale distances ($r < 550\text{ m}$), reflecting localized curbside congestion spillovers (e.g., double-parking around blocked loading zones) and corridor-level enforcement dynamics.
+1.  **First-Order Hypothesis (**$\mathcal{H}_1$ — Inhomogeneous Intensity): The baseline spatial intensity $\lambda(u)$ of 311 Parking Enforcement requests varies systematically across the District as a function of underlying urban infrastructure—specifically increasing near **WMATA Metro station entrances** (commuter drop-off and park-and-ride bottlenecks) and in areas of higher **roadway network density**.
+2.  **Second-Order Hypothesis (**$\mathcal{H}_2$ — Residual Spatial Clustering): Conditional on first-order infrastructure covariates, 311 Parking Enforcement requests exhibit positive **second-order clustering** ($g_{\text{inhom}}(r) > 1$) at micro-scale distances ($r < 550\text{ m}$), reflecting localized curbside congestion spillovers (e.g., double-parking around blocked loading zones) and corridor-level enforcement dynamics.
 
-## Literature Review
+## Background & Conceptual Framework
 
-Spatial point pattern analysis distinguishes between **first-order effects**, where event intensity varies across space due to exogenous environmental or infrastructural covariates, and **second-order effects**, where events interact directly through attraction (clustering) or inhibition (dispersion) (Diggle 2013; Baddeley, Rubak, and Turner 2015). In urban policy research, conflating these two mechanisms can misdirect interventions: clustering driven purely by commercial density calls for macro-level infrastructure allocation, whereas true second-order interaction points to localized behavioral contagion or enforcement spillovers.
+Spatial point pattern analysis distinguishes between **first-order effects**, where event intensity varies across space due to exogenous environmental or infrastructural covariates, and **second-order effects**, where events interact directly through attraction (clustering) or inhibition (dispersion). In urban policy research, conflating these two mechanisms can misdirect interventions: clustering driven purely by commercial density calls for macro-level infrastructure allocation, whereas true second-order interaction points to localized behavioral contagion or enforcement spillovers.
 
 Within urban analytics, municipal 311 service requests are widely used as high-resolution proxies for localized neighborhood disorder and infrastructure stress, though researchers note that reporting intensity reflects both underlying physical conditions and civic reporting propensity. Standard global and local spatial autocorrelation metrics—such as Global Moran's $I$ and Local Indicators of Spatial Association (LISA) —detect areal concentration across administrative polygons but cannot separate covariate-driven heterogeneity from inter-event dependence. Inhomogeneous second-order summary statistics, particularly the **Inhomogeneous Pairwise Correlation Function** $g_{\text{inhom}}(r)$ evaluated against Monte Carlo envelopes of a fitted Poisson point process, resolve this limitation by testing whether short-range clustering persists after conditioning on first-order spatial intensity.
 
@@ -45,14 +45,11 @@ Within urban analytics, municipal 311 service requests are widely used as high-r
 
 All spatial datasets were retrieved from **Open Data DC** and projected to **NAD83 / Maryland State Plane Meters (`EPSG:26985`)** so that all distances, kernel bandwidths, and areas are measured in meters:
 
-* **311 City Service Requests (2026 YTD):** From 473,653 municipal 311 records, roughly 55,000 correspond to `SERVICECODEDESCRIPTION == "Parking Enforcement"`. To capture a consistent fall commuter and academic-year traffic regime while keeping 999 Monte Carlo simulations computationally tractable, the sample is scoped to **September–October 2026** ($N = 11,370$ requests within the District boundary). Deduplicating exact coordinate overlaps yields **$6,167$ unique spatial locations**, preventing artificial zero-distance spikes from repeat calls at identical addresses.
-* **Administrative Boundary & Census Tracts:** The Washington, D.C. boundary polygon (simplified with a $25\text{ m}$ tolerance to form a clean `spatstat` `owin` observation window) and 2020 Census tract polygons for areal aggregation.
-* **First-Order Spatial Covariates:** WMATA Metro station entrance points (`Metro_Station_Entrances_in_DC`) and District street segments (`Roadway_Block`).
-
+- **311 City Service Requests (2026 YTD):** From 473,653 municipal 311 records, roughly 55,000 correspond to `SERVICECODEDESCRIPTION == "Parking Enforcement"`. To capture a consistent fall commuter and academic-year traffic regime while keeping 999 Monte Carlo simulations computationally tractable, the sample is scoped to **September–October 2026** ($N = 11,370$ requests within the District boundary). Deduplicating exact coordinate overlaps yields $6,167$ unique spatial locations, preventing artificial zero-distance spikes from repeat calls at identical addresses.
+- **Administrative Boundary & Census Tracts:** The Washington, D.C. boundary polygon (simplified with a $25\text{ m}$ tolerance to form a clean `spatstat` `owin` observation window) and 2020 Census tract polygons for a real aggregation.
+- **First-Order Spatial Covariates:** WMATA Metro station entrance points (`Metro_Station_Entrances_in_DC`) and District street segments (`Roadway_Block`).
 
 ## Exploratory Data Analysis (EDA)
-
-
 
 ```{r}
 #| label: imports
@@ -64,9 +61,6 @@ library(knitr)
 
 cb_palette <- c("#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7")
 ```
-
-
-
 
 ```{r}
 #| label: load-data-eda
@@ -104,9 +98,6 @@ nrow(parking_sep_oct)
 st_write(parking_sep_oct, "data/parking_sep_oct.gpkg", delete_dsn = TRUE)
 ```
 
-
-
-
 ```{r}
 #| label: load-layers
 
@@ -129,10 +120,6 @@ ppp_so <- ppp(x = coords[, 1], y = coords[, 2], window = dc_win)
 ppp_so_unique <- unique(ppp_so)
 ```
 
-
-
-
-
 ```{r}
 #| label: fig-kde
 #| fig-width: 8
@@ -150,15 +137,8 @@ plot(dc_win, add = TRUE, border = "white", lwd = 1.5)
 
 ```
 
-
-
-
-
-
-
 ```{r}
 #| label: morans-i-calc
-
 
 tracts_agg <- dc_tracts |> 
   mutate(
@@ -171,11 +151,10 @@ tracts_agg <- dc_tracts |>
 nb_tracts <- poly2nb(tracts_agg, queen = TRUE)
 lw_tracts <- nb2listw(nb_tracts, style = "W", zero.policy = TRUE)
 
-# Global Moran's I
+#global Moran's I
 global_mi <- moran.test(tracts_agg$req_per_sqkm, lw_tracts, zero.policy = TRUE)
-print(global_mi)
 
-# Local Moran's I (LISA)
+#local Moran's I (LISA)
 lisa <- localmoran(tracts_agg$req_per_sqkm, lw_tracts, zero.policy = TRUE)
 tracts_agg <- tracts_agg |> 
   mutate(
@@ -197,22 +176,22 @@ tibble(
 ```
 
 ```{r}
-
+#Graphing of Local Moran's I
 ggplot(tracts_agg) +
   geom_sf(aes(fill = cluster), color = "white", linewidth = 0.2) +
   scale_fill_manual(
     values = c(
-      "High-High"       = "#D55E00",
-      "Low-Low"         = "#0072B2",
-      "High-Low"        = "#E69F00",
-      "Low-High"        = "#56B4E9",
+      "High-High" = "#D55E00",
+      "Low-Low" = "#0072B2",
+      "High-Low" = "#E69F00",
+      "Low-High" = "#56B4E9",
       "Not Significant" = "grey88"
     )
   ) +
   labs(
-    title    = "Local Moran's I (LISA) Clusters: Parking Enforcement Density",
+    title = "Local Moran's I (LISA) Clusters: Parking Enforcement Density",
     subtitle = "September–October 2026 (p < 0.05)",
-    fill     = "LISA Cluster"
+    fill = "LISA Cluster"
   ) +
   theme_void() +
   theme(
@@ -222,7 +201,7 @@ ggplot(tracts_agg) +
 
 ```
 
-High Global Moran's I of ~0.61 confirms the strong positive spatial autocorrelation in 311 Parking Enforcement request density across D.C. Census tracts—high-request tracts cluster next to other high-request tracts rather than occurring uniformly at random.
+High Global Moran's I of \~0.61 confirms the strong positive spatial autocorrelation in 311 Parking Enforcement request density across D.C. Census tracts—high-request tracts cluster next to other high-request tracts rather than occurring uniformly at random.
 
 ## Hypothesis Testing (Regression)
 
@@ -230,6 +209,8 @@ To test $\mathcal{H}_1$, we model log spatial intensity as a linear function of 
 
 ```{r}
 #| label: fit-ppm
+
+
 if (!file.exists("data/covariates_psp.rds")) {
   metro_coords  <- st_coordinates(metro_entrances)
   metro_ppp     <- ppp(x = metro_coords[, 1], y = metro_coords[, 2], window = dc_win)
@@ -244,15 +225,14 @@ if (!file.exists("data/covariates_psp.rds")) {
 
   saveRDS(list(dist_metro = dist_metro_im, road_dens = road_dens_im), "data/covariates_psp.rds")
 } else {
-  covs          <- readRDS("data/covariates_psp.rds")
+  covs <- readRDS("data/covariates_psp.rds")
   dist_metro_im <- covs$dist_metro
-  road_dens_im  <- covs$road_dens
+  road_dens_im <- covs$road_dens
 }
 
 ppm_fit <- ppm(ppp_so_unique ~ dist_metro_im + road_dens_im, nd = 80)
 ```
 
-# Graphing 
 ```{r}
 #| label: fig-covariates
 #| fig-width: 10
@@ -263,7 +243,6 @@ par(mfrow = c(1, 2), mar = c(1, 1, 3, 3.5))
 plot(dist_metro_im, main = "Distance to Metro (m)", cex.main = 1.1)
 plot(road_dens_im, main = "Roadway Density (500m)", cex.main = 1.1)
 par(mfrow = c(1, 1))
-
 ```
 
 ```{r}
@@ -292,19 +271,17 @@ if (!file.exists("data/pcf_env.rds")) {
   set.seed(6750)
   pcf_env <- envelope(
     ppm_fit,
-    fun        = pcfinhom,
-    nsim       = 999,
-    r          = seq(0, 600, by = 25),
+    fun = pcfinhom,
+    nsim = 999,
+    r = seq(0, 600, by = 25),
     correction = "translate",
-    verbose    = FALSE
+    verbose = FALSE
   )
   saveRDS(pcf_env, "data/pcf_env.rds")
 } else {
   pcf_env <- readRDS("data/pcf_env.rds")
 }
 ```
-
-
 
 ```{r}
 #| label: fig-pcf
@@ -315,10 +292,10 @@ if (!file.exists("data/pcf_env.rds")) {
 par(mar = c(4.5, 4.5, 3, 1.5))
 plot(
   pcf_env,
-  main     = "Inhomogeneous PCF vs. 999 Null Simulations",
-  xlab     = "Distance r (meters)",
-  ylab     = expression(g[inhom](r)),
-  xlim     = c(25, 600),
+  main = "Inhomogeneous PCF vs. 999 Null Simulations",
+  xlab = "Distance r (meters)",
+  ylab = expression(g[inhom](r)),
+  xlim = c(25, 600),
   cex.main = 1.15
 )
 
@@ -326,9 +303,9 @@ plot(
 
 ## Discussion
 
-The empirical results confirm that both first-order urban infrastructure and second-order local interactions shape parking enforcement demand in Washington, D.C.:First-Order Infrastructure Pull ($\mathcal{H}_1$): Transit hubs and dense street networks substantially elevate baseline request intensity, capturing macro-level differences between D.C.'s commercial core and outer residential neighborhoods.Localized Second-Order Spillover ($\mathcal{H}_2$): Even after controlling for Metro proximity and roadway density, the observed inhomogeneous Pairwise Correlation Function $\hat{g}_{\text{inhom}}^{\text{obs}}(r)$ lies decisively above the upper bound of the 999-simulation null envelope ($p = 0.001$) from $r = 25\text{ m}$ out to approximately $550\text{ m}$. At a single-block scale ($r = 25\text{ m}$), observed pair intensity reaches $\hat{g}_{\text{inhom}}(25) \approx 4.15$—more than double the upper simulation bound of $1.90$ (simulation mean $\approx 1.70$)—before decaying steadily and merging into the null envelope around $575\text{–}600\text{ m}$ (roughly 4 to 5 D.C. blocks).
+The empirical results confirm that both first-order urban infrastructure and second-order local interactions shape parking enforcement demand in Washington, D.C. First-Order Infrastructure Pull ($\mathcal{H}_1$): Transit hubs and dense street networks substantially elevate baseline request intensity, capturing macro-level differences between D.C.'s commercial core and outer residential neighborhoods. Localized Second-Order Spillover ($\mathcal{H}_2$): Even after controlling for Metro proximity and roadway density, the observed inhomogeneous Pairwise Correlation Function $\hat{g}_{\text{inhom}}^{\text{obs}}(r)$ lies decisively above the upper bound of the 999-simulation null envelope ($p = 0.001$) from $r = 25\text{ m}$ out to approximately $550\text{ m}$. At a single-block scale ($r = 25\text{ m}$), observed pair intensity reaches $\hat{g}_{\text{inhom}}(25) \approx 4.15$—more than double the upper simulation bound of $1.90$ (simulation mean $\approx 1.70$)—before decaying steadily and merging into the null envelope around $575\text{–}600\text{ m}$ (roughly 4 to 5 D.C. blocks).
 
-Substantively, this ~550-meter clustering horizon indicates that while macro-scale neighborhood differences beyond $600\text{ m}$ are well explained by transit and roadway structure, block-level curbside congestion is self-reinforcing: double-parked delivery vehicles, obstructed loading zones, and blocked bike lanes trigger localized clusters of adjacent complaints. Methodologically, the fact that the null simulation mean $\bar{g}_{\text{inhom}}(r)$ sits near $\approx 1.70$ rather than $1.0$ also indicates unmeasured micro-scale first-order heterogeneity—such as commercial retail zoning, metered curb space, and neighborhood differences in 311 reporting propensity—that remains outside the baseline two-covariate ppm specification.
+Substantively, this \~550-meter clustering horizon indicates that while macro-scale neighborhood differences beyond $600\text{ m}$ are well explained by transit and roadway structure, block-level curbside congestion is self-reinforcing: double-parked delivery vehicles, obstructed loading zones, and blocked bike lanes trigger localized clusters of adjacent complaints. Methodologically, the fact that the null simulation mean $\bar{g}_{\text{inhom}}(r)$ sits near $\approx 1.70$ rather than $1.0$ also indicates unmeasured micro-scale first-order heterogeneity—such as commercial retail zoning, metered curb space, and neighborhood differences in 311 reporting propensity—that remains outside the baseline two-covariate ppm specification.
 
 ## Conclusion
 

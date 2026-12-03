@@ -10,14 +10,14 @@ manuscript:
 format:
   html:
     df-print: kable
-    css: "./style.css"
-    mainfont: "Caslon, serif"
-  pdf: default
-  # docx: default
-  # jats: default
+    toc: true
+    code-fold: true
+  pdf:
+    fig-format: png
+    link-citations: true
 
 execute:
-  freeze: true
+  freeze: auto
 
 
 
