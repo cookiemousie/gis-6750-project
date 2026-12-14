@@ -154,6 +154,7 @@ window.Quarto = {
   <li><a href="#exploratory-data-analysis-eda" id="toc-exploratory-data-analysis-eda" class="nav-link" data-scroll-target="#exploratory-data-analysis-eda">Exploratory Data Analysis (EDA)</a></li>
   <li><a href="#hypothesis-testing" id="toc-hypothesis-testing" class="nav-link" data-scroll-target="#hypothesis-testing">Hypothesis Testing</a>
   <ul class="collapse">
+  <li><a href="#first-order-intensity-model-ppm" id="toc-first-order-intensity-model-ppm" class="nav-link" data-scroll-target="#first-order-intensity-model-ppm">First-Order Intensity Model (<code>ppm</code>)</a></li>
   <li><a href="#second-order-evaluation-inhomogeneous-pcf-999-simulations" id="toc-second-order-evaluation-inhomogeneous-pcf-999-simulations" class="nav-link" data-scroll-target="#second-order-evaluation-inhomogeneous-pcf-999-simulations">Second-Order Evaluation: Inhomogeneous PCF &amp; 999 Simulations</a></li>
   </ul></li>
   <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
@@ -254,7 +255,6 @@ Figure&nbsp;2: Local Moran’s I (LISA) cluster classification of 311 Parking En
 </div>
 </div>
 </div>
-<p>High Global Moran’s I of ~0.61 confirms the strong positive spatial autocorrelation in 311 Parking Enforcement request density across D.C. Census tracts—high-request tracts cluster next to other high-request tracts rather than occurring uniformly at random.</p>
 <p>Global Moran’s <span class="math inline">\(I = 0.6144\)</span> (<span class="math inline">\(Z = 15.24\)</span>, <span class="math inline">\(p &lt; 2.2 \times 10^{-16}\)</span>) confirms strong positive spatial autocorrelation citywide: high-density tracts cluster adjacent to other high-density tracts rather than occurring randomly across the District. Decomposing this global metric into Local Indicators of Spatial Association (LISA) (<a href="#fig-lisa" class="quarto-xref">Figure&nbsp;2</a>) highlights three distinct spatial regimes at <span class="math inline">\(p &lt; 0.05\)</span></p>
 <ul>
 <li><p>High-High Hotspots (Orange): A contiguous core of high-request tracts surrounded by high-request neighbors across central Northwest D.C. (Downtown, Dupont/Logan Circle, Shaw/U Street, and Adams Morgan), plus a smaller hotspot pocket near Capitol Hill/Navy Yard.</p></li>
@@ -265,7 +265,9 @@ Figure&nbsp;2: Local Moran’s I (LISA) cluster classification of 311 Parking En
 </section>
 <section id="hypothesis-testing" class="level2">
 <h2 class="anchored" data-anchor-id="hypothesis-testing">Hypothesis Testing</h2>
-<p>To test <span class="math inline">\(\mathcal{H}_1\)</span>, we model log spatial intensity as a linear function of distance to the nearest WMATA Metro station entrance and local roadway network density:<span class="math display">\[\log \lambda(u) = \beta_0 + \beta_1 \text{DistMetro}(u) + \beta_2 \text{RoadDens}(u)\]</span> ### First-Order Intensity Model (<code>ppm</code>)</p>
+<p><span class="math display">\[ \]</span></p>
+<section id="first-order-intensity-model-ppm" class="level3">
+<h3 class="anchored" data-anchor-id="first-order-intensity-model-ppm">First-Order Intensity Model (<code>ppm</code>)</h3>
 <p>To test <span class="math inline">\(\mathcal{H}_1\)</span>, we model log spatial intensity as a linear function of distance to the nearest WMATA Metro station entrance and local roadway network density:</p>
 <div id="cell-fig-covariates" class="cell">
 <div class="cell-output-display">
@@ -350,6 +352,7 @@ Table&nbsp;1: Inhomogeneous Poisson Point Process (PPM) maximum likelihood estim
 <li><strong>Metro Proximity Decay (<span class="math inline">\(\hat{\beta}_1 = -3.32 \times 10^{-4}\)</span>, <span class="math inline">\(Z = -14.89\)</span>, <span class="math inline">\(p &lt; 0.001\)</span>):</strong> Every additional <span class="math inline">\(100\text{ m}\)</span> farther from a WMATA Metro entrance reduces expected parking enforcement request intensity by roughly <span class="math inline">\(3.3\%\)</span> (<span class="math inline">\(1 - e^{-0.0332}\)</span>), and every <span class="math inline">\(1\text{ km}\)</span> reduces intensity by <span class="math inline">\(28.2\%\)</span>.</li>
 <li><strong>Roadway Network Attraction (<span class="math inline">\(\hat{\beta}_2 = 264.10\)</span>, <span class="math inline">\(Z = 49.91\)</span>, <span class="math inline">\(p &lt; 0.001\)</span>):</strong> Street-grid density exerts a large, highly significant positive effect, confirming that dense urban corridors concentrate curbside enforcement demand.</li>
 </ul>
+</section>
 <section id="second-order-evaluation-inhomogeneous-pcf-999-simulations" class="level3">
 <h3 class="anchored" data-anchor-id="second-order-evaluation-inhomogeneous-pcf-999-simulations">Second-Order Evaluation: Inhomogeneous PCF &amp; 999 Simulations</h3>
 <p>To test <span class="math inline">\(\mathcal{H}_2\)</span>, we evaluate whether short-range clustering persists after conditioning on the fitted first-order intensity surface <span class="math inline">\(\hat{\lambda}(u)\)</span> by comparing the empirical <strong>Inhomogeneous Pairwise Correlation Function</strong>, <span class="math inline">\(\hat{g}_{\text{inhom}}(r)\)</span>, against a pointwise envelope of <strong>999 Monte Carlo realizations</strong> simulated from <code>ppm_fit</code>.</p>

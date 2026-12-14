@@ -205,9 +205,6 @@ ggplot(tracts_agg) +
 
 ```
 
-High Global Moran's I of \~0.61 confirms the strong positive spatial autocorrelation in 311 Parking Enforcement request density across D.C. Census tracts—high-request tracts cluster next to other high-request tracts rather than occurring uniformly at random.
-
-
 Global Moran's $I = 0.6144$ ($Z = 15.24$, $p < 2.2 \times 10^{-16}$) confirms strong positive spatial autocorrelation citywide: high-density tracts cluster adjacent to other high-density tracts rather than occurring randomly across the District. Decomposing this global metric into Local Indicators of Spatial Association (LISA) (@fig-lisa) highlights three distinct spatial regimes at $p < 0.05$
 
 - High-High Hotspots (Orange): A contiguous core of high-request tracts surrounded by high-request neighbors across central Northwest D.C. (Downtown, Dupont/Logan Circle, Shaw/U Street, and Adams Morgan), plus a smaller hotspot pocket near Capitol Hill/Navy Yard.
@@ -221,7 +218,8 @@ While exploratory KDE and LISA analyses establish where clustering occurs, areal
 
 ## Hypothesis Testing 
 
-To test $\mathcal{H}_1$, we model log spatial intensity as a linear function of distance to the nearest WMATA Metro station entrance and local roadway network density:$$\log \lambda(u) = \beta_0 + \beta_1 \text{DistMetro}(u) + \beta_2 \text{RoadDens}(u)$$
+$$ $$ 
+
 ### First-Order Intensity Model (`ppm`)
 
 To test $\mathcal{H}_1$, we model log spatial intensity as a linear function of distance to the nearest WMATA Metro station entrance and local roadway network density:
