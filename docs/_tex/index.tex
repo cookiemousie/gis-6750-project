@@ -201,7 +201,7 @@ spatial distribution of 311 Parking Enforcement requests into
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{First-Order Hypothesis (}\(\mathcal{H}_1\) --- Inhomogeneous
+  \textbf{First-Order Hypothesis} (\(\mathcal{H}_1\) --- Inhomogeneous
   Intensity): The baseline spatial intensity \(\lambda(u)\) of 311
   Parking Enforcement requests varies systematically across the District
   as a function of underlying urban infrastructure---specifically
@@ -209,7 +209,7 @@ spatial distribution of 311 Parking Enforcement requests into
   drop-off and park-and-ride bottlenecks) and in areas of higher
   \textbf{roadway network density}.
 \item
-  \textbf{Second-Order Hypothesis (}\(\mathcal{H}_2\) --- Residual
+  \textbf{Second-Order Hypothesis} (\(\mathcal{H}_2\) --- Residual
   Spatial Clustering): Conditional on first-order infrastructure
   covariates, 311 Parking Enforcement requests exhibit positive
   \textbf{second-order clustering} (\(g_{\text{inhom}}(r) > 1\)) at
@@ -237,7 +237,7 @@ infrastructure stress, though researchers note that reporting intensity
 reflects both underlying physical conditions and civic reporting
 propensity. Standard global and local spatial autocorrelation
 metrics---such as Global Moran's \(I\) and Local Indicators of Spatial
-Association (LISA) ---detect areal concentration across administrative
+Association (LISA)---detect areal concentration across administrative
 polygons but cannot separate covariate-driven heterogeneity from
 inter-event dependence. Inhomogeneous second-order summary statistics,
 particularly the \textbf{Inhomogeneous Pairwise Correlation Function}
@@ -273,7 +273,7 @@ areas are measured in meters:
   \textbf{Administrative Boundary \& Census Tracts:} The Washington,
   D.C. boundary polygon (simplified with a \(25\text{ m}\) tolerance to
   form a clean \texttt{spatstat} \texttt{owin} observation window) and
-  2020 Census tract polygons for areal aggregation.
+  2020 Census tract polygons for a real aggregation.
 \item
   \textbf{First-Order Spatial Covariates:} WMATA Metro station entrance
   points (\texttt{Metro\_Station\_Entrances\_in\_DC}) and District
@@ -330,7 +330,20 @@ Moran's I & Expected I & Variance & Standard Deviate (Z) & p-value \\
 \href{https://cookiemousie.github.io/gis-6750-project/index.qmd.html}{Article
 Notebook}}
 
-\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/unnamed-chunk-1-1.png}}
+\protect\phantomsection\label{cell-fig-lisa}
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-lisa-1.png}}
+
+}
+
+\caption{\label{fig-lisa}Local Moran's I (LISA) cluster classification
+of 311 Parking Enforcement density across D.C. Census tracts (p
+\textless{} 0.05).}
+
+\end{figure}%
 
 \textsubscript{Source:
 \href{https://cookiemousie.github.io/gis-6750-project/index.qmd.html}{Article
@@ -341,13 +354,55 @@ positive spatial autocorrelation in 311 Parking Enforcement request
 density across D.C. Census tracts---high-request tracts cluster next to
 other high-request tracts rather than occurring uniformly at random.
 
-\subsection{Hypothesis Testing
-(Regression)}\label{hypothesis-testing-regression}
+Global Moran's \(I = 0.6144\) (\(Z = 15.24\),
+\(p < 2.2 \times 10^{-16}\)) confirms strong positive spatial
+autocorrelation citywide: high-density tracts cluster adjacent to other
+high-density tracts rather than occurring randomly across the District.
+Decomposing this global metric into Local Indicators of Spatial
+Association (LISA) (Figure~\ref{fig-lisa}) highlights three distinct
+spatial regimes at \(p < 0.05\)
+
+\begin{itemize}
+\item
+  High-High Hotspots (Orange): A contiguous core of high-request tracts
+  surrounded by high-request neighbors across central Northwest D.C.
+  (Downtown, Dupont/Logan Circle, Shaw/U Street, and Adams Morgan), plus
+  a smaller hotspot pocket near Capitol Hill/Navy Yard.
+\item
+  Low-Low Coldspots (Dark Blue): Statistically significant low-density
+  clusters concentrated in lower-density residential and
+  parkland-adjacent tracts in far upper Northwest and east of the
+  Anacostia River (Wards 7 and 8).
+\item
+  Low-High Spatial Outliers (Light Blue): Low-request tracts bordering
+  the southern edge of the downtown High-High core---reflecting federal
+  institutional and Monumental Core tracts (e.g., the National Mall)
+  that generate few residential 311 calls despite sitting directly
+  adjacent to D.C.'s busiest commercial enforcement zones. Notably, no
+  High-Low outliers appear at \(p < 0.05\), indicating that high
+  enforcement demand occurs across multi-tract corridors rather than
+  isolated single-tract spikes.
+\end{itemize}
+
+While exploratory KDE and LISA analyses establish where clustering
+occurs, areal aggregation is sensitive to the Modifiable Areal Unit
+Problem (MAUP) and cannot distinguish whether the central Northwest
+hotspot is driven purely by dense urban infrastructure (first-order
+heterogeneity) or by localized spillover between nearby violations
+(second-order interaction). We test these competing mechanisms directly
+in the point-process models below.
+
+\subsection{Hypothesis Testing}\label{hypothesis-testing}
 
 To test \(\mathcal{H}_1\), we model log spatial intensity as a linear
 function of distance to the nearest WMATA Metro station entrance and
 local roadway network
 density:\[\log \lambda(u) = \beta_0 + \beta_1 \text{DistMetro}(u) + \beta_2 \text{RoadDens}(u)\]
+\#\#\# First-Order Intensity Model (\texttt{ppm})
+
+To test \(\mathcal{H}_1\), we model log spatial intensity as a linear
+function of distance to the nearest WMATA Metro station entrance and
+local roadway network density:
 
 \textsubscript{Source:
 \href{https://cookiemousie.github.io/gis-6750-project/index.qmd.html}{Article
@@ -371,8 +426,6 @@ roadway network density with a 500m Gaussian kernel (right).}
 \textsubscript{Source:
 \href{https://cookiemousie.github.io/gis-6750-project/index.qmd.html}{Article
 Notebook}}
-
-{
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.3605}}
@@ -417,11 +470,38 @@ Roadway Network Density (500m) & 264.09939 & 5.29154 & 253.72817 &
 
 \end{longtable}
 
-}
-
 \textsubscript{Source:
 \href{https://cookiemousie.github.io/gis-6750-project/index.qmd.html}{Article
 Notebook}}
+
+The maximum likelihood estimates in Table~\ref{tbl-ppm} provide strong
+statistical support for \(\mathcal{H}_1\):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Metro Proximity Decay
+  (\(\hat{\beta}_1 = -3.32 \times 10^{-4}\), \(Z = -14.89\),
+  \(p < 0.001\)):} Every additional \(100\text{ m}\) farther from a
+  WMATA Metro entrance reduces expected parking enforcement request
+  intensity by roughly \(3.3\%\) (\(1 - e^{-0.0332}\)), and every
+  \(1\text{ km}\) reduces intensity by \(28.2\%\).
+\item
+  \textbf{Roadway Network Attraction (\(\hat{\beta}_2 = 264.10\),
+  \(Z = 49.91\), \(p < 0.001\)):} Street-grid density exerts a large,
+  highly significant positive effect, confirming that dense urban
+  corridors concentrate curbside enforcement demand.
+\end{itemize}
+
+\subsubsection{Second-Order Evaluation: Inhomogeneous PCF \& 999
+Simulations}\label{second-order-evaluation-inhomogeneous-pcf-999-simulations}
+
+To test \(\mathcal{H}_2\), we evaluate whether short-range clustering
+persists after conditioning on the fitted first-order intensity surface
+\(\hat{\lambda}(u)\) by comparing the empirical \textbf{Inhomogeneous
+Pairwise Correlation Function}, \(\hat{g}_{\text{inhom}}(r)\), against a
+pointwise envelope of \textbf{999 Monte Carlo realizations} simulated
+from \texttt{ppm\_fit}.
 
 \textsubscript{Source:
 \href{https://cookiemousie.github.io/gis-6750-project/index.qmd.html}{Article
@@ -446,6 +526,14 @@ Poisson null model.}
 \textsubscript{Source:
 \href{https://cookiemousie.github.io/gis-6750-project/index.qmd.html}{Article
 Notebook}}
+
+As shown in Figure~\ref{fig-pcf}, the observed curve
+\(\hat{g}_{\text{inhom}}^{\text{obs}}(r)\) sits decisively above the
+upper bound of the 999-simulation null envelope (\(p = 0.001\)) from
+\(r = 25\text{ m}\) out to roughly \(550\text{ m}\)---peaking at
+\(\hat{g}_{\text{inhom}}(25) \approx 4.15\) versus the null upper bound
+of \(1.90\)---before converging into the null band around
+\(575\text{–}600\text{ m}\).
 
 \subsection{Discussion}\label{discussion}
 
@@ -490,6 +578,60 @@ radius. For municipal operations, these findings suggest that pairing
 static corridor patrol assignments near Metro hubs with dynamic,
 block-level rapid response when initial curbside bottlenecks are
 reported could curb cascading congestion.
+
+\subsubsection{Policy \& Operational
+Implications}\label{policy-operational-implications}
+
+For municipal parking enforcement (DPW) and curb management planners
+(DDOT), these dual findings point toward a two-tiered deployment
+strategy:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Static Corridor Allocation (First-Order):} Baseline patrol
+  beats should remain anchored around high-density street grids and
+  major WMATA Metro hubs, where structural commuter and commercial
+  demand persistently elevates violation rates.
+\item
+  \textbf{Dynamic Block-Level Dispatch (Second-Order):} Because curbside
+  violations trigger localized spillovers within roughly 4 to 5 city
+  blocks (\(\le 550\text{ m}\)), dispatching enforcement officers
+  rapidly to the immediate surrounding blocks when an initial blocked
+  bike lane or loading zone is reported can interrupt cascading
+  double-parking before congestion compounds across a corridor.
+\end{itemize}
+
+\subsubsection{Roadmap for Future
+Extensions}\label{roadmap-for-future-extensions}
+
+To address methodological limitations of the baseline specification and
+support causal policy evaluation, future extensions should pursue three
+directions:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Richer Curbside, Traffic, \& Socioeconomic Covariates:}
+  Incorporate DDOT's Annual Average Daily Traffic (AADT) volume counts,
+  commercial/mixed-use zoning polygons, metered curb and loading-zone
+  inventories, and American Community Survey (ACS) tract demographics to
+  separate true physical violation rates from neighborhood variation in
+  311 civic reporting propensity.
+\item
+  \textbf{Spatiotemporal Point Process Modeling (\texttt{stpp}):} Expand
+  from the two-month fall window to the full multi-year 311 archive to
+  model weekday rush-hour peaks and separate duplicate reports of a
+  single persistent vehicle within minutes from distinct recurring
+  violations on the same block.
+\item
+  \textbf{Quasi-Experimental Policy Evaluation:} Apply spatiotemporal
+  inhomogeneous \(K\)-functions and difference-in-differences designs
+  around newly installed protected bike lanes (PBLs) or dedicated
+  commercial pick-up/drop-off (PUDO) zones to test whether physical curb
+  redesigns measurably reduce short-range 311 enforcement clustering.
+\end{enumerate}
 
 
 
